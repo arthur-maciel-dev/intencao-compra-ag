@@ -1,0 +1,15 @@
+# ambiente e caches
+.venv/
+__pycache__/
+node_modules/
+
+# saídas do teste rápido (experimento.py --rapido)
+figuras_teste/
+resultados_teste/
+
+# artigo: arquivos gerados (montar_overleaf.sh e gerar_docx recriam)
+artigo/artigo_overleaf.zip
+artigo/figuras/
+artigo/codigo/
+artigo/gerar_docx/artigo.json
+artigo/gerar_docx/eq_*.png

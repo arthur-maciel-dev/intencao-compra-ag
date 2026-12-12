@@ -1,0 +1,8 @@
+Gera artigo_sbc.docx (formato SBC) a partir de artigo.tex e referencias.bib,
+para o texto do Word e do LaTeX ficarem sempre iguais.
+
+  cd gerar_docx
+  ../../.venv/bin/python tex2json.py ../artigo.tex ../referencias.bib artigo.json
+  node build_docx.js artigo.json ../artigo_sbc.docx      # requer: npm install docx
+
+tex2json.py só entende os comandos LaTeX usados neste artigo.
