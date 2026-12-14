@@ -44,7 +44,6 @@ Learning Repository, licença CC BY 4.0), de Sakar et al. (2019), *Neural Comput
 | `comparar_buscas.py` | Compara o AG com a busca aleatória de mesmo orçamento (`resultados_busca_aleatoria/`) |
 | `figuras_artigo.py` | Figuras do artigo (vírgula decimal) a partir dos resultados salvos |
 | `figuras/` | Convergência do AG, F1 por partição e curvas ROC |
-| `artigo/` | Artigo no modelo da SBC (LaTeX e Word) e o gerador do `.docx` |
 
 ## Como reproduzir
 
