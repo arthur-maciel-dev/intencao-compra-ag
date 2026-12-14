@@ -1,0 +1,15 @@
+=== Média ± desvio nas 5 partições externas ===
+                                    f1_interno              F1             AUC         avaliacoes              t_ag         
+                                          mean     std    mean     std    mean     std       mean     std      mean      std
+modelo              busca                                                                                                   
+Regressão Logística AG                  0.6697  0.0038  0.6668  0.0158  0.9165  0.0070      159.4  2.3022    5.3782   0.3109
+Random Forest       AG                  0.6827  0.0021  0.6779  0.0134  0.9310  0.0085      149.4  4.7223  227.3030  49.3455
+MLP                 AG                  0.6645  0.0062  0.6534  0.0225  0.9199  0.0070      144.8  7.2938   67.4569  14.9936
+Regressão Logística Busca aleatória     0.6694  0.0035  0.6668  0.0158  0.9165  0.0070      185.8  2.4900    8.9580   0.7914
+Random Forest       Busca aleatória     0.6783  0.0015  0.6746  0.0119  0.9309  0.0097      192.0  0.0000  214.5502   7.7116
+MLP                 Busca aleatória     0.6614  0.0039  0.6574  0.0188  0.9199  0.0130      192.0  0.0000   61.3716   2.7380
+
+=== Diferenças pareadas por partição ===
+Regressão Logística: AG - aleatória | F1 interno +0.0003 (AG melhor em 3/5) | F1 teste +0.0000 ± 0.0000 (AG melhor em 0/5)
+Random Forest: AG - aleatória | F1 interno +0.0044 (AG melhor em 5/5) | F1 teste +0.0033 ± 0.0093 (AG melhor em 3/5)
+MLP: AG - aleatória | F1 interno +0.0030 (AG melhor em 4/5) | F1 teste -0.0040 ± 0.0112 (AG melhor em 2/5)

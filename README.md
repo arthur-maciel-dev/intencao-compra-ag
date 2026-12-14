@@ -41,6 +41,7 @@ Learning Repository, licença CC BY 4.0), de Sakar et al. (2019), *Neural Comput
 | `ag.py` | Algoritmo Genético (codificação real, torneio, BLX-α, mutação gaussiana, elitismo) |
 | `experimento.py` | Validação cruzada aninhada com os 3 modelos, McNemar, ablação sem PageValues e figuras |
 | `resultados/` | Métricas por partição, hiperparâmetros escolhidos, histórico do AG e previsões fora do treino |
+| `comparar_buscas.py` | Compara o AG com a busca aleatória de mesmo orçamento (`resultados_busca_aleatoria/`) |
 | `figuras_artigo.py` | Figuras do artigo (vírgula decimal) a partir dos resultados salvos |
 | `figuras/` | Convergência do AG, F1 por partição e curvas ROC |
 | `artigo/` | Artigo no modelo da SBC (LaTeX e Word) e o gerador do `.docx` |
@@ -54,6 +55,8 @@ python3 -m venv .venv
 .venv/bin/python ag.py                     # autoteste do AG (função esfera)
 .venv/bin/python experimento.py --rapido   # teste rápido: amostra e AG pequenos (~15 s)
 .venv/bin/python experimento.py            # execução completa (~25 min com 8 processos)
+.venv/bin/python experimento.py --busca-aleatoria   # referência: busca aleatória (~25 min)
+.venv/bin/python comparar_buscas.py        # AG x busca aleatória
 ```
 
 Todas as sementes são fixas (42). O número de avaliações do AG em paralelo é `N_JOBS` em `experimento.py`.

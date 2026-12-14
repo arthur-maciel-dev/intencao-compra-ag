@@ -1,0 +1,19 @@
+Linhas originais: 12330 | sem duplicatas: 12205 | compras: 15.6%
+Validação aninhada estratificada 5x3 | AG {'pop': 192, 'geracoes': 1}
+
+=== Média ± desvio nos folds externos ===
+                                     Acurácia        Precisão        Revocação            F1        TaxaFP           AUC            t_ag        t_treino       
+                                         mean    std     mean    std      mean    std   mean    std   mean    std   mean    std     mean    std     mean    std
+modelo                                                                                                                                                         
+Baseline (majoritária)                  0.844  0.000    0.000  0.000     0.000  0.000  0.000  0.000  0.000  0.000  0.500  0.000    0.000  0.000    0.000  0.000
+Regressão Logística                     0.876  0.006    0.577  0.015     0.791  0.022  0.667  0.016  0.108  0.006  0.917  0.007    8.958  0.791    0.026  0.004
+Regressão Logística (sem PageValues)    0.634  0.012    0.265  0.008     0.755  0.034  0.392  0.012  0.389  0.017  0.749  0.016      NaN    NaN      NaN    NaN
+Random Forest                           0.885  0.006    0.603  0.017     0.765  0.013  0.675  0.012  0.093  0.007  0.931  0.010  214.550  7.712    2.533  1.634
+Random Forest (sem PageValues)          0.794  0.025    0.372  0.031     0.434  0.068  0.396  0.021  0.139  0.040  0.773  0.017      NaN    NaN      NaN    NaN
+MLP                                     0.867  0.009    0.552  0.022     0.813  0.037  0.657  0.019  0.123  0.013  0.920  0.013   61.372  2.738    0.782  0.323
+MLP (sem PageValues)                    0.642  0.009    0.269  0.007     0.752  0.045  0.396  0.013  0.379  0.016  0.751  0.013      NaN    NaN      NaN    NaN
+
+=== McNemar pareado (previsões fora do fold, todas as sessões) ===
+Regressão Logística x Random Forest: Regressão Logística acerta e Random Forest erra = 245 | o contrário = 344 | p = 5.39e-05 (Bonferroni: 1.62e-04) | exato p = 5.19e-05
+Regressão Logística x MLP: Regressão Logística acerta e MLP erra = 185 | o contrário = 75 | p = 1.38e-11 (Bonferroni: 4.14e-11) | exato p = 6.72e-12
+Random Forest x MLP: Random Forest acerta e MLP erra = 458 | o contrário = 249 | p = 5.17e-15 (Bonferroni: 1.55e-14) | exato p = 3.27e-15

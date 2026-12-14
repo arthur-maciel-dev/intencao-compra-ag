@@ -1,0 +1,38 @@
+fold 0 | Regressão Logística | F1 teste 0.682 | AG 10s (188 avaliações) | {'C': 0.008}
+fold 0 | Random Forest       | F1 teste 0.671 | AG 213s (192 avaliações) | {'n_estimators': 310, 'max_depth': 21, 'min_samples_leaf': 1, 'max_features': 0.51}
+fold 0 | MLP                 | F1 teste 0.676 | AG 64s (192 avaliações) | {'hidden_layer_sizes': (126, 125), 'alpha': 0.58, 'learning_rate_init': 0.00014, 'activation': 'relu'}
+fold 1 | Regressão Logística | F1 teste 0.673 | AG 9s (182 avaliações) | {'C': 0.00223}
+fold 1 | Random Forest       | F1 teste 0.687 | AG 224s (192 avaliações) | {'n_estimators': 270, 'max_depth': 20, 'min_samples_leaf': 2, 'max_features': 0.21}
+fold 1 | MLP                 | F1 teste 0.656 | AG 59s (192 avaliações) | {'hidden_layer_sizes': (55, 37), 'alpha': 0.21, 'learning_rate_init': 0.00046, 'activation': 'tanh'}
+fold 2 | Regressão Logística | F1 teste 0.662 | AG 9s (188 avaliações) | {'C': 0.00354}
+fold 2 | Random Forest       | F1 teste 0.664 | AG 205s (192 avaliações) | {'n_estimators': 250, 'max_depth': 24, 'min_samples_leaf': 2, 'max_features': 0.73}
+fold 2 | MLP                 | F1 teste 0.654 | AG 58s (192 avaliações) | {'hidden_layer_sizes': (106, 109), 'alpha': 0.4, 'learning_rate_init': 0.00024, 'activation': 'tanh'}
+fold 3 | Regressão Logística | F1 teste 0.642 | AG 9s (185 avaliações) | {'C': 0.011}
+fold 3 | Random Forest       | F1 teste 0.664 | AG 220s (192 avaliações) | {'n_estimators': 160, 'max_depth': 15, 'min_samples_leaf': 1, 'max_features': 0.17}
+fold 3 | MLP                 | F1 teste 0.629 | AG 64s (192 avaliações) | {'hidden_layer_sizes': (81,), 'alpha': 0.073, 'learning_rate_init': 0.00021, 'activation': 'relu'}
+fold 4 | Regressão Logística | F1 teste 0.675 | AG 8s (186 avaliações) | {'C': 0.00405}
+fold 4 | Random Forest       | F1 teste 0.688 | AG 211s (192 avaliações) | {'n_estimators': 160, 'max_depth': 25, 'min_samples_leaf': 1, 'max_features': 0.26}
+fold 4 | MLP                 | F1 teste 0.672 | AG 61s (192 avaliações) | {'hidden_layer_sizes': (116, 82), 'alpha': 0.91, 'learning_rate_init': 0.00099, 'activation': 'tanh'}
+
+Linhas originais: 12330 | sem duplicatas: 12205 | compras: 15.6%
+Validação aninhada estratificada 5x3 | AG {'pop': 192, 'geracoes': 1}
+
+=== Média ± desvio nos folds externos ===
+                                     Acurácia        Precisão        Revocação            F1        TaxaFP           AUC            t_ag        t_treino       
+                                         mean    std     mean    std      mean    std   mean    std   mean    std   mean    std     mean    std     mean    std
+modelo                                                                                                                                                         
+Baseline (majoritária)                  0.844  0.000    0.000  0.000     0.000  0.000  0.000  0.000  0.000  0.000  0.500  0.000    0.000  0.000    0.000  0.000
+Regressão Logística                     0.876  0.006    0.577  0.015     0.791  0.022  0.667  0.016  0.108  0.006  0.917  0.007    8.958  0.791    0.026  0.004
+Regressão Logística (sem PageValues)    0.634  0.012    0.265  0.008     0.755  0.034  0.392  0.012  0.389  0.017  0.749  0.016      NaN    NaN      NaN    NaN
+Random Forest                           0.885  0.006    0.603  0.017     0.765  0.013  0.675  0.012  0.093  0.007  0.931  0.010  214.550  7.712    2.533  1.634
+Random Forest (sem PageValues)          0.794  0.025    0.372  0.031     0.434  0.068  0.396  0.021  0.139  0.040  0.773  0.017      NaN    NaN      NaN    NaN
+MLP                                     0.867  0.009    0.552  0.022     0.813  0.037  0.657  0.019  0.123  0.013  0.920  0.013   61.372  2.738    0.782  0.323
+MLP (sem PageValues)                    0.642  0.009    0.269  0.007     0.752  0.045  0.396  0.013  0.379  0.016  0.751  0.013      NaN    NaN      NaN    NaN
+
+=== McNemar pareado (previsões fora do fold, todas as sessões) ===
+Regressão Logística x Random Forest: Regressão Logística acerta e Random Forest erra = 245 | o contrário = 344 | p = 5.39e-05 (Bonferroni: 1.62e-04) | exato p = 5.19e-05
+Regressão Logística x MLP: Regressão Logística acerta e MLP erra = 185 | o contrário = 75 | p = 1.38e-11 (Bonferroni: 4.14e-11) | exato p = 6.72e-12
+Random Forest x MLP: Random Forest acerta e MLP erra = 458 | o contrário = 249 | p = 5.17e-15 (Bonferroni: 1.55e-14) | exato p = 3.27e-15
+
+Figuras em figuras_busca_aleatoria/ | resultados em resultados_busca_aleatoria/
+exit 0 | tempo total 1465s

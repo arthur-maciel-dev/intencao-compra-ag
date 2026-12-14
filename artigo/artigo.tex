@@ -100,16 +100,19 @@ Com a mesma base, \cite{ding2026} avaliou o XGBoost com diferentes estratégias
 para o desbalanceamento, repetindo a divisão dos dados com 20 sementes: o modelo
 completo atingiu F1 de 0,679 e AUC de 0,933, ponderar as classes ou sobreamostrar
 não trouxe ganho consistente, e a remoção de PageValues reduziu o F1 para 0,424,
-indicando forte dependência desse atributo.
+indicando forte dependência desse atributo. Já \cite{baati2020} previram a
+compra logo na chegada do visitante, com vantagem da Random Forest sobre o
+\emph{naïve Bayes} e a árvore C4.5.
 
-A otimização de hiperparâmetros por técnicas bioinspiradas também já foi usada
-em outras tarefas de previsão com dados tabulares, como no ajuste por enxame de
-partículas de modelos de \emph{boosting} que preveem notas do ENEM
-\cite{stearns2017}. Este trabalho
-combina os dois aspectos: compara modelos linear, de árvores e neural na base de
-compras, com os hiperparâmetros de todos ajustados por AG dentro de uma
-validação cruzada aninhada, de modo que a medida de desempenho não seja afetada
-pela própria escolha dos hiperparâmetros.
+Técnicas bioinspiradas já ajustaram hiperparâmetros de máquinas de vetores de
+suporte, com AG \cite{huang2006}, de redes neurais profundas, com enxame de
+partículas \cite{lorenzo2017}, e de modelos de \emph{boosting} que preveem
+notas do ENEM \cite{stearns2017}. Já \cite{bergstra2012} propuseram a busca
+aleatória como referência para otimizadores adaptativos, papel que ela cumpre
+aqui. Este trabalho combina esses aspectos: compara modelos linear, de árvores
+e neural na base de compras, com os hiperparâmetros de todos ajustados por AG em
+validação cruzada aninhada, sem que a escolha dos hiperparâmetros afete a medida
+de desempenho.
 
 % ======================================================================
 \section{Fundamentação Teórica}\label{sec:fundamentacao}
@@ -194,6 +197,8 @@ mutação gaussiana ($\sigma = 0{,}1$, probabilidade $1/d$ por gene) e elitismo
 dos 2 melhores. A aptidão é o F1 médio de uma validação cruzada estratificada
 de 3 partições sobre o treino da partição externa; configurações repetidas são
 reaproveitadas. O orçamento é de até 192 configurações por modelo e partição.
+Como referência, o protocolo foi repetido com busca aleatória de mesmo
+orçamento (192 configurações sorteadas no mesmo espaço).
 
 \begin{table}[ht]
 \centering
@@ -231,17 +236,16 @@ comparar os modelos aos pares, aplicou-se o teste de McNemar
 \cite{mcnemar1947,dietterich1998} às previsões feitas fora do treino para todas
 as sessões, com correção de Bonferroni. Duas análises complementam a discussão:
 a importância por permutação \cite{breiman2001} na última partição externa e a
-ablação de PageValues, retreinando os modelos sem esse atributo com os mesmos
-hiperparâmetros. O código, em Python com scikit-learn \cite{pedregosa2011},
-está no Apêndice.
+ablação de PageValues, retreinando os modelos sem ele com os mesmos
+hiperparâmetros. O código (Python, scikit-learn \cite{pedregosa2011}) está no
+Apêndice.
 
 % ======================================================================
 \section{Resultados e Discussão}\label{sec:resultados}
 
 \subsection{Desempenho dos modelos}
 A Tabela~\ref{tab:resultados} resume o desempenho nas 5 partições externas. Os
-três modelos superaram com folga a referência, que acerta 84,4\% das sessões
-sem encontrar nenhum comprador. A Random Forest obteve o maior F1
+três modelos superaram com folga a referência. A Random Forest obteve o maior F1
 (0,678 $\pm$ 0,013) e a maior AUC (0,931), com o melhor F1 em quatro das cinco
 partições (Figura~\ref{fig:f1roc}); a Regressão Logística ficou próxima
 (0,667 $\pm$ 0,016), e o MLP teve o menor F1 em todas as partições
@@ -274,7 +278,7 @@ MLP & 0,864 $\pm$ 0,013 & 0,544 $\pm$ 0,029 & \textbf{0,820 $\pm$ 0,022} & 0,653
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=\textwidth]{artigo_f1_roc.png}
+\includegraphics[width=0.75\textwidth]{artigo_f1_roc.png}
 \caption{Esquerda: F1 de cada modelo nas 5 partições externas (cinza) e média
 (preto). Direita: curvas ROC das previsões feitas fora do treino para todas as
 sessões.}
@@ -306,6 +310,14 @@ penalidade $\alpha$ (de $10^{-5}$ a 0,25) e a ativação variaram, sinal de uma
 superfície de busca mais plana e ruidosa. A busca levou, em média, 5~s por
 partição na Regressão Logística, 67~s no MLP e 227~s na Random Forest.
 
+Frente à busca aleatória, o AG achou configurações melhores na validação
+interna em todas as partições da Random Forest (+0,004 de F1) e em quatro das
+cinco do MLP (+0,003), com 14\% a 25\% menos avaliações distintas. No teste
+externo, a diferença ficou dentro da variação entre partições (Random Forest:
+0,678 contra 0,675; MLP: 0,653 contra 0,657; Regressão Logística: mesmo F1). O
+ganho do AG está na eficiência da busca, não num modelo final claramente
+melhor.
+
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.95\textwidth]{artigo_ag.png}
@@ -318,8 +330,8 @@ A importância por permutação confirma o achado do trabalho anterior:
 embaralhar PageValues reduz o F1 de 0,42 a 0,47 nos três modelos, enquanto o
 segundo atributo mais importante (taxa de saída, na Random Forest) reduz menos
 de 0,04. Na ablação, retreinar os modelos sem PageValues derrubou o F1 para
-0,39--0,40 e a AUC para 0,75--0,78, em linha com o F1 de 0,424 relatado por
-\cite{ding2026}. Sem esse atributo, as diferenças entre os modelos praticamente
+0,39--0,40 e a AUC para 0,75--0,78, em linha com o F1 de 0,424 de
+\cite{ding2026}. Sem ele, as diferenças entre os modelos praticamente
 desaparecem: o MLP (0,403) fica à frente da Random Forest (0,386).
 
 \subsection{Discussão ética}\label{sec:etica}
@@ -364,7 +376,8 @@ melhor desempenho (F1 de 0,678 $\pm$ 0,013 e AUC de 0,931), seguida de perto
 pela Regressão Logística; o MLP, apesar de ser o mais flexível, não superou o
 modelo linear e foi o mais instável entre as partições. O AG produziu
 configurações coerentes e trouxe o maior ganho justamente no modelo com mais
-hiperparâmetros relevantes, a Random Forest. A validação cruzada aninhada
+hiperparâmetros relevantes, a Random Forest; frente à busca aleatória, foi mais
+eficiente, mas sem diferença clara no teste. A validação cruzada aninhada
 confirmou a ordem observada no trabalho anterior, agora com média e desvio
 padrão estimados sem o viés da seleção de hiperparâmetros.
 
@@ -373,8 +386,8 @@ poder preditivo e não está disponível por completo durante a visita. Além
 disso, foram usados o limiar fixo de 0,5, uma única loja e um único ano, e um
 orçamento limitado para o AG. Como trabalhos futuros, propõe-se definir o
 limiar pelo custo de cada erro, treinar com dados parciais da sessão para medir
-o desempenho em tempo real e comparar o AG com outras estratégias, como PSO e
-busca aleatória, sob o mesmo orçamento de avaliações.
+o desempenho em tempo real e comparar o AG com outras meta-heurísticas, como o
+PSO, sob o mesmo orçamento de avaliações.
 
 % ======================================================================
 \bibliographystyle{sbc}
@@ -389,6 +402,6 @@ Código completo: \url{https://github.com/arthur-maciel-dev/intencao-compra-ag}.
 \lstinputlisting[language=Python]{codigo/ag.py}
 
 \subsection{Validação cruzada aninhada}
-\lstinputlisting[language=Python, firstline=136, lastline=187]{codigo/experimento.py}
+\lstinputlisting[language=Python, firstline=141, lastline=198]{codigo/experimento.py}
 
 \end{document}

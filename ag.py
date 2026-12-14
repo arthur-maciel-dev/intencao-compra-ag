@@ -68,6 +68,7 @@ if __name__ == "__main__":
     # Teste rápido: minimizar a função esfera, ótimo em x = 0,3 em todos os genes.
     dec = lambda g: {f"x{i}": round(float(v), 4) for i, v in enumerate(g)}
     f = lambda p: sum((v - 0.3) ** 2 for v in p.values())
-    melhor, valor, hist, n = algoritmo_genetico(f, 4, dec, pop=20, geracoes=30, n_jobs=1)
+    melhor, valor, hist, n = algoritmo_genetico(f, 4, dec, pop=20, geracoes=30,
+                                                n_jobs=1)
     print(melhor, f"{valor:.5f}", f"avaliações únicas: {n}")
     print("melhor por geração:", [f"{h['melhor']:.4f}" for h in hist[::5]])

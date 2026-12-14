@@ -13,6 +13,7 @@ Em relação ao Trabalho 1:
 
 Uso:  python experimento.py            (execução completa)
       python experimento.py --rapido   (teste rápido: amostra e AG pequenos)
+      python experimento.py --busca-aleatoria   (referência: busca aleatória, mesmo orçamento)
 """
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1")        # evita disputa de threads entre
@@ -49,10 +50,14 @@ SEED = 42
 N_JOBS = 8
 AG = dict(pop=4, geracoes=2) if RAPIDO else dict(pop=16, geracoes=12)
 K_EXT, K_INT = (3, 2) if RAPIDO else (5, 3)
+ALEATORIA = "--busca-aleatoria" in sys.argv
+if ALEATORIA:   # uma só geração com pop x geracoes indivíduos sorteados = busca aleatória
+    AG = dict(pop=AG["pop"] * AG["geracoes"], geracoes=1)
 
 BASE = Path(__file__).parent
-FIG = BASE / ("figuras_teste" if RAPIDO else "figuras")
-RES = BASE / ("resultados_teste" if RAPIDO else "resultados")
+SUFIXO = ("_teste" if RAPIDO else "") + ("_busca_aleatoria" if ALEATORIA else "")
+FIG = BASE / f"figuras{SUFIXO}"
+RES = BASE / f"resultados{SUFIXO}"
 FIG.mkdir(exist_ok=True)
 RES.mkdir(exist_ok=True)
 plt.rcParams.update({"font.size": 14, "savefig.dpi": 200, "savefig.bbox": "tight"})
@@ -144,13 +149,16 @@ for f, (tr, te) in enumerate(ext.split(X, y)):
     inter = StratifiedKFold(K_INT, shuffle=True, random_state=SEED + f)
 
     base = DummyClassifier(strategy="most_frequent").fit(X_tr, y_tr)
-    oof_pred[BASELINE][te], oof_prob[BASELINE][te] = base.predict(X_te), base.predict_proba(X_te)[:, 1]
+    oof_pred[BASELINE][te] = base.predict(X_te)
+    oof_prob[BASELINE][te] = base.predict_proba(X_te)[:, 1]
     linhas.append(dict(fold=f, modelo=BASELINE, t_ag=0, t_treino=0,
-                       **metricas(y_te, oof_pred[BASELINE][te], oof_prob[BASELINE][te])))
+                       **metricas(y_te, oof_pred[BASELINE][te],
+                                  oof_prob[BASELINE][te])))
 
     for nome, (dec, n_genes) in MODELOS.items():
         def aptidao(params, nome=nome):           # o AG minimiza: aptidão = -F1 médio
-            return -cross_val_score(criar(nome, params), X_tr, y_tr, cv=inter, scoring="f1").mean()
+            return -cross_val_score(criar(nome, params), X_tr, y_tr, cv=inter,
+                                    scoring="f1").mean()
 
         t0 = time.perf_counter()
         params, apt, hist, n_aval = algoritmo_genetico(
@@ -165,7 +173,8 @@ for f, (tr, te) in enumerate(ext.split(X, y)):
 
         linhas.append(dict(fold=f, modelo=nome, t_ag=t_ag, t_treino=t_treino,
                            **metricas(y_te, oof_pred[nome][te], oof_prob[nome][te])))
-        historicos += [dict(fold=f, modelo=nome, geracao=g, melhor_f1=-h["melhor"], media_f1=-h["media"])
+        historicos += [dict(fold=f, modelo=nome, geracao=g,
+                            melhor_f1=-h["melhor"], media_f1=-h["media"])
                        for g, h in enumerate(hist)]
         escolhidos.append(dict(fold=f, modelo=nome, f1_interno=-apt, avaliacoes=n_aval,
                                params=json.dumps(params)))
@@ -175,8 +184,10 @@ for f, (tr, te) in enumerate(ext.split(X, y)):
         # Ablação (como no T1): mesmos hiperparâmetros, sem PageValues
         sem = [c for c in NUM if c != "PageValues"]
         m_sem = criar(nome, params, sem).fit(X_tr, y_tr)
-        linhas.append(dict(fold=f, modelo=f"{nome} (sem PageValues)", t_ag=np.nan, t_treino=np.nan,
-                           **metricas(y_te, m_sem.predict(X_te), m_sem.predict_proba(X_te)[:, 1])))
+        linhas.append(dict(fold=f, modelo=f"{nome} (sem PageValues)",
+                           t_ag=np.nan, t_treino=np.nan,
+                           **metricas(y_te, m_sem.predict(X_te),
+                                      m_sem.predict_proba(X_te)[:, 1])))
 
         if f == K_EXT - 1:   # importância por permutação no último fold externo
             imp = permutation_importance(modelo, X_te, y_te, scoring="f1", n_repeats=10,

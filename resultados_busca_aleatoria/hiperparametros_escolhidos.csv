@@ -1,0 +1,16 @@
+fold,modelo,f1_interno,avaliacoes,params,importancia
+0,Regressão Logística,0.664826355599969,188,"{""C"": 0.008}",
+0,Random Forest,0.6777186421500475,192,"{""n_estimators"": 310, ""max_depth"": 21, ""min_samples_leaf"": 1, ""max_features"": 0.51}",
+0,MLP,0.6580498158293955,192,"{""hidden_layer_sizes"": [126, 125], ""alpha"": 0.58, ""learning_rate_init"": 0.00014, ""activation"": ""relu""}",
+1,Regressão Logística,0.6698908940484735,182,"{""C"": 0.00223}",
+1,Random Forest,0.6785187664273665,192,"{""n_estimators"": 270, ""max_depth"": 20, ""min_samples_leaf"": 2, ""max_features"": 0.21}",
+1,MLP,0.6603940519237864,192,"{""hidden_layer_sizes"": [55, 37], ""alpha"": 0.21, ""learning_rate_init"": 0.00046, ""activation"": ""tanh""}",
+2,Regressão Logística,0.6709535559977367,188,"{""C"": 0.00354}",
+2,Random Forest,0.6777119477162802,192,"{""n_estimators"": 250, ""max_depth"": 24, ""min_samples_leaf"": 2, ""max_features"": 0.73}",
+2,MLP,0.6601079674852443,192,"{""hidden_layer_sizes"": [106, 109], ""alpha"": 0.4, ""learning_rate_init"": 0.00024, ""activation"": ""tanh""}",
+3,Regressão Logística,0.6739763113300397,185,"{""C"": 0.011}",
+3,Random Forest,0.6807390077806373,192,"{""n_estimators"": 160, ""max_depth"": 15, ""min_samples_leaf"": 1, ""max_features"": 0.17}",
+3,MLP,0.6682324288772089,192,"{""hidden_layer_sizes"": [81], ""alpha"": 0.073, ""learning_rate_init"": 0.00021, ""activation"": ""relu""}",
+4,Regressão Logística,0.6672256223871083,186,"{""C"": 0.00405}","{""PageValues"": 0.4684, ""Month"": 0.0038, ""SpecialDay"": 0.003, ""ProductRelated"": 0.0016, ""Informational_Duration"": 0.0001, ""Browser"": -0.0003, ""OperatingSystems"": -0.0004, ""Weekend"": -0.0004, ""BounceRates"": -0.0011, ""Administrative_Duration"": -0.0012}"
+4,Random Forest,0.6768990738355934,192,"{""n_estimators"": 160, ""max_depth"": 25, ""min_samples_leaf"": 1, ""max_features"": 0.26}","{""PageValues"": 0.4668, ""ExitRates"": 0.0438, ""Month"": 0.0325, ""ProductRelated"": 0.0075, ""Administrative"": 0.0047, ""BounceRates"": 0.0036, ""TrafficType"": 0.0033, ""Informational"": 0.0024, ""ProductRelated_Duration"": 0.0014, ""Region"": 0.0014}"
+4,MLP,0.6603612679728165,192,"{""hidden_layer_sizes"": [116, 82], ""alpha"": 0.91, ""learning_rate_init"": 0.00099, ""activation"": ""tanh""}","{""PageValues"": 0.4276, ""Month"": 0.0185, ""ProductRelated"": 0.0096, ""Region"": 0.0072, ""ProductRelated_Duration"": 0.006, ""ExitRates"": 0.0045, ""TrafficType"": 0.0043, ""Administrative"": 0.0039, ""Weekend"": 0.0025, ""Administrative_Duration"": 0.002}"
