@@ -10,7 +10,7 @@ Operadores:
   - cruzamento BLX-alfa (alfa = 0,5), com probabilidade p_cruz
   - mutação gaussiana (sigma = 0,1) em cada gene, com probabilidade p_mut
   - elitismo: os `n_elite` melhores passam direto para a próxima geração
-A aptidão é minimizada (aqui: RMSE médio na validação cruzada interna).
+A aptidão é minimizada (aqui: -F1 médio na validação cruzada interna).
 """
 import numpy as np
 from joblib import Parallel, delayed

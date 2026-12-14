@@ -112,7 +112,7 @@ filhos.push(new Paragraph({
     ...d.endereco.flatMap((t, i) => [...(i ? [new TextRun({ break: 1 })] : []),
       new TextRun({ text: t, size: 24, font: TIMES })])],
 }));
-filhos.push(new Paragraph({
+if (d.email) filhos.push(new Paragraph({
   alignment: AlignmentType.CENTER, spacing: { before: 120, after: 120 },
   children: [new TextRun({ text: d.email, font: "Courier New", size: 20,
     highlight: d.email.includes("TODO") ? "yellow" : undefined })],

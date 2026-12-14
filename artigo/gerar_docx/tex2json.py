@@ -461,8 +461,10 @@ def resumo(nome, rotulo_txt):
 titulo, _ = grupo(src, src.index(r"\title") + len(r"\title"))
 autor, _ = grupo(src, src.index(r"\author") + len(r"\author"))
 endereco, _ = grupo(src, src.index(r"\address") + len(r"\address"))
-email = re.search(r"\\email\{(.*)\}", endereco).group(1)
-endereco = endereco[:endereco.index(r"\email")]
+m_email = re.search(r"\\email\{(.*)\}", endereco)
+email = m_email.group(1) if m_email else ""
+if m_email:
+    endereco = endereco[:endereco.index(r"\email")]
 autores = []
 for a in autor.split(","):
     nome, inst = re.match(r"\s*(.*?)\\inst\{(\d+)\}", a, re.S).groups()
