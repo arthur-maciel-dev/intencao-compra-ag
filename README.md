@@ -60,4 +60,4 @@ Todas as sementes são fixas (42). O número de avaliações do AG em paralelo �
 
 ## Autores
 
-Arthur Maciel, Arthur Azevedo, Eduardo Silva, Ruan Pablo
+Arthur Maciel, Arthur Azevedo e Ruan Pablo
